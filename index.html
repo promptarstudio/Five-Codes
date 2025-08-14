@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five Codes - Marketing Digital & Produção de Conteúdo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #000000;
+            --secondary-bg: rgba(18, 18, 18, 0.8);
+            --tertiary-bg: rgba(30, 30, 30, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #FFFFFF;
+            --text-secondary: #aaaaaa;
+            --accent-gradient: linear-gradient(135deg, #ff9800 0%, #ff5eae 100%);
+            --accent-color: #ff9800;
+            --accent-hover: #ff5eae;
+            --border-color: #333333;
+            --success-color: #00FF7F;
+            --glow-effect: 0 0 30px rgba(255, 152, 0, 0.4);
+            --tech-border: 1px solid rgba(255, 255, 255, 0.15);
+            --neon-glow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px currentColor;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        /* Background animado */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 152, 0, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(255, 94, 174, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 40% 60%, rgba(0, 255, 127, 0.05) 0%, transparent 25%);
+            animation: backgroundFloat 20s ease-in-out infinite;
+            z-index: -2;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        /* Grid pattern overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridMove 30s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Navegação */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--secondary-bg);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900; /* Montserrat Black */
+            font-size: 1.5rem;
+            background: var(--accent-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900; /* Montserrat Black */
+            font-size: 4.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            animation: brandGlow 3s ease-in-out infinite alternate;
+            line-height: 1.1;
+        }
+
+        @keyframes brandGlow {
+            from { filter: drop-shadow(0 0 5px rgba(255, 152, 0, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 152, 0, 0.8)); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        /* Seções */
+        .section {
+            margin-bottom: 100px;
+            padding: 40px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: var(--accent-gradient);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        /* Serviços Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--glow-effect);
+            border-color: var(--accent-color);
+        }
+
+        .service-media {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-media img {
+            transform: scale(1.05);
+        }
+
+        .service-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 152, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-play i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .service-media:hover .service-play {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .service-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .service-description {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            text-align: center;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        /* Cases de Sucesso */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .case-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 152, 0, 0.3);
+        }
+
+        .case-image {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .case-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .case-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .case-result {
+            color: var(--success-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .case-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Sobre */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 400px;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .about-highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .experience-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experience-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .experience-list li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 0.8rem;
+        }
+
+        .experience-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Portfolio Carousel */
+        .portfolio-carousel {
+            position: relative;
+            margin: 60px 0;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 500px;
+        }
+
+        .carousel-slide {
+            display: none;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide.active {
+            display: block;
+        }
+
+        .carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .carousel-btn {
+            background: rgba(255, 152, 0, 0.6);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 152, 0, 1);
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent-color);
+        }
+
+        /* CTA Button */
+        .cta-section {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: var(--accent-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 8px 30px rgba(255, 152, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(255, 152, 0, 0.6),
+                0 0 50px rgba(255, 152, 0, 0.3);
+        }
+
+        .cta-button:hover::after {
+            left: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--glass-border);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+        }
+
+        .footer-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-info {
+            margin-top: 10px;
+        }
+
+        .contact-item {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            color: var(--accent-color);
+            margin-right: 10px;
+            min-width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent-gradient);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .brand-name {
+                font-size: 3.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .brand-name {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .services-grid,
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .glass-panel {
+                padding: 25px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .portfolio-carousel {
+                height: 350px;
+            }
+        }
+
+        /* Animações */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .holographic-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .holographic-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+
+        .holographic-effect:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de Navegação -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCAzMDAgMTAwIj48dGV4dCB4PSI1MCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSIyNCIgZmlsbD0idXJsKCNncmFkaWVudCkiPlNQVVROSUs8L3RleHQ+PHRleHQgeD0iMTUwIiB5PSI4NSIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjI0IiBmaWxsPSJ1cmwoI2dyYWRpZW50KSI+RklWRUNPREVTPC90ZXh0PjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjlkMDAiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZjVlYWUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48L3N2Zz4=" alt="Five Codes" class="logo-img">
+                <div class="logo-text">FIVE CODES</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#cases">Cases</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#sebrae">SEBRAE</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video autoplay muted loop class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-digital-waves-16487-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h1 class="brand-name">FIVE CODES</h1>
+            <p class="tagline">MARKETING DIGITAL & PRODUÇÃO DE CONTEÚDO</p>
+            <p class="hero-subtitle">Transformamos sua marca em conteúdo que conecta, engaja e converte. Da produção audiovisual às estratégias digitais mais avançadas.</p>
+            <a href="#contato" class="cta-button">SOLICITAR ORÇAMENTO</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Serviços -->
+        <section class="section" id="servicos">
+            <div class="section-header">
+                <h2 class="section-title fade-in">NOSSOS SERVIÇOS</h2>
+                <p class="hero-subtitle fade-in">Soluções integradas para impulsionar sua presença digital</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card holographic-effect fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Produção de Conteúdo">
+                        <div class="service-play">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="service-icon">🎥</div>
+                    <h3 class="service-title">PRODUÇÃO DE CONTEÚDO</h3>
+                    <p class="service-description">Criação de vídeos profissionais, roteiros, direção e pós-produção completa para redes sociais, campanhas publicitárias e conteúdo institucional.</p>
+                </div>
+                <div class="service-card holographic-effect fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Social Media">
+                        <div class="service-play">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="service-icon">📱</div>
+                    <h3 class="service-title">SOCIAL MEDIA</h3>
+                    <p class="service-description">Gestão estratégica de redes sociais, criação de conteúdo, planejamento editorial e engajamento com sua audiência.</p>
+                </div>
+                <div class="service-card holographic-effect fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tráfego Pago">
+                        <div class="service-play">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="service-icon">🚀</div>
+                    <h3 class="service-title">TRÁFEGO PAGO</h3>
+                    <p class="service-description">Campanhas otimizadas no Google Ads, Facebook Ads e outras plataformas para maximizar seu ROI e alcançar seus objetivos.</p>
+                </div>
+                <div class="service-card holographic-effect fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="WebApps">
+                        <div class="service-play">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="service-icon">💻</div>
+                    <h3 class="service-title">WEBAPPS & LANDING PAGES</h3>
+                    <p class="service-description">Desenvolvimento de aplicações web interativas, páginas de venda otimizadas e ativações digitais que convertem visitantes em clientes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cases de Sucesso -->
+        <section class="section" id="cases">
+            <div class="section-header">
+                <h2 class="section-title fade-in">CASES DE SUCESSO</h2>
+                <p class="hero-subtitle fade-in">Resultados reais que transformaram negócios</p>
+            </div>
+            
+            <div class="cases-grid">
+                <div class="case-card holographic-effect fade-in">
+                    <div class="case-image">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dr. Ayrton Daniel">
+                    </div>
+                    <h3 class="case-title">DR. AYRTON DANIEL</h3>
+                    <p class="case-result">0 → 100.000 seguidores no TikTok</p>
+                    <p class="case-description">Estratégia completa de conteúdo médico, criação de roteiros virais e gestão de redes sociais para crescimento orgânico explosivo.</p>
+                </div>
+                <div class="case-card holographic-effect fade-in">
+                    <div class="case-image">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tecearte">
+                    </div>
+                    <h3 class="case-title">TECEARTE</h3>
+                    <p class="case-result">Aumento de 300% nas vendas online</p>
+                    <p class="case-description">Loja de móveis com estratégia digital completa: produção de conteúdo, tráfego pago e otimização de conversões.</p>
+                </div>
+                <div class="case-card holographic-effect fade-in">
+                    <div class="case-image">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Comerciall Iluminação">
+                    </div>
+                    <h3 class="case-title">COMERCIALL ILUMINAÇÃO</h3>
+                    <p class="case-result">Referência no mercado de iluminação cênica</p>
+                    <p class="case-description">Posicionamento digital premium para iluminação de TV, teatro e eventos, com conteúdo técnico especializado.</p>
+                </div>
+                <div class="case-card holographic-effect fade-in">
+                    <div class="case-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Grandes Marcas">
+                    </div>
+                    <h3 class="case-title">GRANDES MARCAS</h3>
+                    <p class="case-result">Campanhas para UPL, Caterpillar, Kia</p>
+                    <p class="case-description">Produção audiovisual para multinacionais via Mariuzzo Mídia, incluindo Chitãozinho, Cesar Urnhani e grandes corporações.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section class="section" id="portfolio">
+            <div class="section-header">
+                <h2 class="section-title fade-in">PORTFÓLIO</h2>
+                <p class="hero-subtitle fade-in">Alguns dos nossos trabalhos mais recentes</p>
+            </div>
+            
+            <div class="portfolio-carousel">
+                <div class="carousel-slide active">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Portfolio 1" class="carousel-image">
+                    <div class="carousel-caption">
+                        <h3 class="carousel-title">Campanha KIA Motors</h3>
+                        <p>Produção audiovisual completa para lançamento de veículo</p>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Portfolio 2" class="carousel-image">
+                    <div class="carousel-caption">
+                        <h3 class="carousel-title">Dr. Ayrton Daniel</h3>
+                        <p>Estratégia de conteúdo para crescimento no TikTok</p>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Portfolio 3" class="carousel-image">
+                    <div class="carousel-caption">
+                        <h3 class="carousel-title">Tecearte Móveis</h3>
+                        <p>Estratégia digital que aumentou as vendas em 300%</p>
+                    </div>
+                </div>
+                
+                <div class="carousel-nav">
+                    <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="carousel-dots">
+                    <div class="carousel-dot active"></div>
+                    <div class="carousel-dot"></div>
+                    <div class="carousel-dot"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre -->
+        <section class="section" id="sobre">
+            <div class="section-header">
+                <h2 class="section-title fade-in">NOSSA HISTÓRIA</h2>
+                <p class="hero-subtitle fade-in">A evolução da Five Filmes para o universo digital</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Equipe Five Codes">
+                </div>
+                <div class="about-text fade-in">
+                    <p>A <span class="about-highlight">Five Codes</span> é a evolução natural da Five Filmes, expandindo nossa expertise em produção audiovisual para o universo completo do marketing digital.</p>
+                    
+                    <p>Com formação em <span class="about-highlight">Rádio e TV</span> e experiência iniciada como estagiário na <span class="about-highlight">TV Cultura</span>, construí uma carreira sólida que passou por diversas emissoras, produtoras e instituições de ensino.</p>
+                    
+                    <p>Como <span class="about-highlight">Diretor de Pós-produção na Mariuzzo Mídia</span>, trabalhei com grandes nomes como Chitãozinho, Cesar Urnhani, Aline Lima e empresas como UPL, Caterpillar e Kia.</p>
+                    
+                    <p>Minha experiência técnica na <span class="about-highlight">Comerciall Iluminação</span> como vendedor técnico me deu profundo conhecimento em infraestrutura, fabricação de equipamentos e treinamento especializado.</p>
+                </div>
+            </div>
+            
+            <div class="glass-panel fade-in" style="margin-top: 40px;">
+                <h3 class="section-subtitle">EXPERIÊNCIA TÉCNICA</h3>
+                <div class="about-content">
+                    <ul class="experience-list">
+                        <li>TV Cultura - Estagiário (início da carreira)</li>
+                        <li>Comerciall Iluminação - Vendedor Técnico</li>
+                        <li>Mariuzzo Mídia - Diretor de Pós-produção</li>
+                        <li>Múltiplas emissoras e produtoras</li>
+                    </ul>
+                    <ul class="experience-list">
+                        <li>Instituições de ensino especializadas</li>
+                        <li>Implementação de infraestrutura técnica</li>
+                        <li>Fabricação e desenvolvimento de equipamentos</li>
+                        <li>Treinamento técnico especializado</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diferenciais -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title fade-in">NOSSOS DIFERENCIAIS</h2>
+                <p class="hero-subtitle fade-in">O que nos torna únicos no mercado digital</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card holographic-effect fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="WebApps">
+                    </div>
+                    <div class="service-icon">⚡</div>
+                    <h3 class="service-title">WEBAPPS INTERATIVAS</h3>
+                    <p class="service-description">Desenvolvemos aplicações web personalizadas que vão além das páginas tradicionais, criando experiências únicas para sua marca.</p>
+                </div>
+                <div class="service-card holographic-effect fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ativações">
+                    </div>
+                    <div class="service-icon">🎯</div>
+                    <h3 class="service-title">ATIVAÇÕES DIGITAIS</h3>
+                    <p class="service-description">Campanhas interativas que geram engajamento real, conectando sua marca com o público de forma inovadora e memorável.</p>
+                </div>
+                <div class="service-card holographic-effect fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Produção">
+                    </div>
+                    <div class="service-icon">🎬</div>
+                    <h3 class="service-title">PRODUÇÃO COMPLETA</h3>
+                    <p class="service-description">Da pré-produção à finalização, cuidamos de todo o processo criativo com a experiência de quem já trabalhou com grandes marcas.</p>
+                </div>
+                <div class="service-card holographic-effect fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Resultados">
+                    </div>
+                    <div class="service-icon">📈</div>
+                    <h3 class="service-title">RESULTADOS COMPROVADOS</h3>
+                    <p class="service-description">Cases reais de crescimento exponencial, como Dr. Ayrton Daniel que saiu de 0 a 100mil seguidores no TikTok.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proposta para SEBRAE -->
+        <section class="section" id="sebrae">
+            <div class="section-header">
+                <h2 class="section-title fade-in">PARCERIA SEBRAE</h2>
+                <p class="hero-subtitle fade-in">Capacitação para pequenos e médios empresários</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3 class="section-subtitle">OFICINAS DE PÓS-PRODUÇÃO</h3>
+                    <p>Oferecemos <span class="about-highlight">treinamentos especializados em pós-produção de vídeos</span> para pequenos e médios empresários que buscam criar conteúdo de qualidade profissional.</p>
+                    
+                    <p>Nossas oficinas abordam desde os <span class="about-highlight">fundamentos da pré-produção</span> até técnicas avançadas de finalização, proporcionando agilidade e qualidade na criação de conteúdo para internet.</p>
+                    
+                    <p>O objetivo é conectar com um público que precisa aprender essas habilidades ou que necessita de nossos serviços profissionais para alcançar seus objetivos digitais.</p>
+                </div>
+                <div class="fade-in">
+                    <div class="service-media">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Workshop SEBRAE">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-panel fade-in" style="margin-top: 40px;">
+                <h3 class="section-subtitle">CONTEÚDO DAS OFICINAS</h3>
+                <div class="about-content">
+                    <ul class="experience-list">
+                        <li>Planejamento e roteiro eficiente</li>
+                        <li>Técnicas de captação otimizada</li>
+                        <li>Pós-produção ágil e profissional</li>
+                        <li>Otimização para redes sociais</li>
+                    </ul>
+                    <ul class="experience-list">
+                        <li>Ferramentas gratuitas e pagas</li>
+                        <li>Fluxo de trabalho otimizado</li>
+                        <li>Estratégias de distribuição</li>
+                        <li>Métricas e análise de performance</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mentoria Particular -->
+        <section class="section" id="mentoria">
+            <div class="section-header">
+                <h2 class="section-title fade-in">MENTORIA PARTICULAR</h2>
+                <p class="hero-subtitle fade-in">Acelere seu aprendizado com acompanhamento individual</p>
+            </div>
+            <div class="glass-panel fade-in">
+                <h3 class="section-subtitle">ORIENTAÇÃO PERSONALIZADA</h3>
+                <p style="font-size:1.1rem; color:var(--text-secondary); line-height:1.8;">
+                    Tenha acesso direto a um especialista para tirar dúvidas, revisar projetos, receber feedbacks e acelerar sua evolução no marketing digital, produção de conteúdo ou pós-produção de vídeo.<br><br>
+                    Mentoria 100% personalizada, online, com horários flexíveis e foco total nas suas necessidades.
+                </p>
+                <a href="#contato" class="cta-button holographic-effect" style="margin-top:30px;">QUERO MENTORIA</a>
+            </div>
+        </section>
+        
+        <!-- CTA -->
+        <section class="cta-section" id="contato">
+            <div class="glass-panel">
+                <h2 class="section-title fade-in">PRONTO PARA TRANSFORMAR SUA MARCA?</h2>
+                <p class="hero-subtitle fade-in">Vamos criar juntos o conteúdo que sua empresa precisa para se destacar no digital.</p>
+                <a href="#" class="cta-button holographic-effect fade-in">SOLICITAR ORÇAMENTO</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div>
+                        <div class="footer-logo">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMzAwIDEwMCI+PHRleHQgeD0iNTAiIHk9IjYwIiBmb250LWZhbWlseT0iT3JiaXRyb24iIGZvbnQtc2l6ZT0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQpIj5TUFVUTklLPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iODUiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSIyNCIgZmlsbD0idXJsKCNncmFkaWVudCkiPkZJVkVDT0RFUzwvdGV4dD48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50IiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmY5ZDAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmY1ZWFlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+" alt="Five Codes">
+                        </div>
+                        <p style="color: var(--text-secondary); line-height: 1.7; max-width: 300px;">
+                            Transformamos sua marca em conteúdo que conecta, engaja e converte. Da produção audiovisual às estratégias digitais mais avançadas.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="footer-title">Links Rápidos</h3>
+                        <ul class="footer-links">
+                            <li><a href="#servicos">Serviços</a></li>
+                            <li><a href="#cases">Cases de Sucesso</a></li>
+                            <li><a href="#sobre">Sobre Nós</a></li>
+                            <li><a href="#portfolio">Portfólio</a></li>
+                            <li><a href="#sebrae">Parceria SEBRAE</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="footer-title">Contato</h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt contact-icon"></i>
+                                Campinas, São Paulo, BR
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope contact-icon"></i>
+                                contato@fivecodes.com.br
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone-alt contact-icon"></i>
+                                +55 (19) 99999-9999
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock contact-icon"></i>
+                                Seg-Sex: 9h às 18h
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>© 2024 Five Codes - Todos os direitos reservados. | Evolução da Five Filmes</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Animações de entrada
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = Math.random() * 0.3 + 's';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observa todos os elementos que devem ter animação
+        document.querySelectorAll('.service-card, .case-card, .section-title, .about-text, .about-image, .section-header').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Carrossel de portfólio
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        document.querySelector('.carousel-btn.next').addEventListener('click', () => {
+            showSlide(currentSlide + 1);
+        });
+
+        document.querySelector('.carousel-btn.prev').addEventListener('click', () => {
+            showSlide(currentSlide - 1);
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // Auto avançar slides
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+
+        // Menu mobile
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+
+        // Ajustar menu na mudança de tamanho da tela
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navLinks.style.display = 'flex';
+            } else {
+                navLinks.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
